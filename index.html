@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Application Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.css" rel="stylesheet" type="text/css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-gray-50 min-h-screen p-6 md:p-12">
+
+    <header class="max-w-6xl mx-auto mb-10">
+        <h1 class="text-3xl font-bold text-[#00305C] mb-8">Job Application Tracker</h1>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-100">
+                <p class="text-gray-500 font-medium text-sm mb-2">Total</p>
+                <h2 id="total-jobs" class="text-4xl font-bold text-[#00305C]">0</h2>
+            </div>
+            <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-100">
+                <p class="text-gray-500 font-medium text-sm mb-2">Interview</p>
+                <h2 id="interview-count" class="text-4xl font-bold text-green-500">0</h2>
+            </div>
+            <div class="bg-white p-8 rounded-lg shadow-sm border border-gray-100">
+                <p class="text-gray-500 font-medium text-sm mb-2">Rejected</p>
+                <h2 id="rejected-count" class="text-4xl font-bold text-red-500">0</h2>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold text-[#00305C]">Available Jobs</h2>
+            <span id="section-count" class="text-gray-400 font-medium text-sm">0 jobs</span>
+        </div>
+
+        <div class="flex gap-2 mb-8">
+            <button onclick="filterJobs('All')" id="tab-all" class="px-6 py-2 rounded-md text-sm font-medium bg-blue-500 text-white shadow-md">All</button>
+            <button onclick="filterJobs('Interview')" id="tab-interview" class="px-6 py-2 rounded-md text-sm font-medium bg-white border border-gray-200 text-gray-400">Interview</button>
+            <button onclick="filterJobs('Rejected')" id="tab-rejected" class="px-6 py-2 rounded-md text-sm font-medium bg-white border border-gray-200 text-gray-400">Rejected</button>
+        </div>
+
+        <div id="job-container" class="grid grid-cols-1 gap-6">
+            </div>
+    </main>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
